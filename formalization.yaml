@@ -2,12 +2,16 @@
 version: "v0.4"
 
 project:
-  name: "Butson-Type Hadamard Matrices: Prime Divisibility and Nonexistence of H(3, 15) in Lean 4"
+  name: "Butson-Type Hadamard Matrices: Prime Divisibility and Universal-Existence Disproof in Lean 4"
   description: >-
-    A complete, sorry-free Lean 4 / Mathlib formalization of Butson's prime divisibility theorem
-    (if a Butson-type Hadamard matrix H(p, n) exists for prime p and n >= 2, then p divides n)
-    and the disproof of universal existence of H(p, m * p) for odd primes p via nonexistence of
-    H(3, 15). Matches ButsonHadamardMatrix.butson_prime_divisibility and
+    A complete, sorry-free Lean 4 / Mathlib formalization of two theorems on Butson-type
+    Hadamard matrices: Butson's prime divisibility theorem (if a Butson-type Hadamard matrix
+    H(p, n) exists for prime p and n >= 2, then p divides n) and the universal-existence
+    disproof for odd primes (not every admissible pair (p, m * p) with odd prime p and m >= 1
+    admits an H(p, m * p) matrix; internally, the proof witnesses this disproof via the
+    nonexistence of H(3, 15), though the compared Challenge statement asserts only the
+    universal-existence disproof rather than the specific H(3, 15) claim). Matches
+    ButsonHadamardMatrix.butson_prime_divisibility and
     ButsonHadamardMatrix.not_forall_odd_prime_mul_exists from google-deepmind/formal-conjectures
     verbatim.
   authors:
@@ -44,10 +48,11 @@ sources:
     id: "doi:10.1016/0378-3758(84)90062-4"
     type: "paper"
     location: "https://doi.org/10.1016/0378-3758(84)90062-4"
-    relationship: "proves"
+    relationship: "related-work"
     note: >-
       Journal of Statistical Planning and Inference 10 (1984), no. 3, 385-396. Establishes
-      nonexistence results for generalized Hadamard matrices, including H(3, 15).
+      nonexistence results for generalized Hadamard matrices showing that divisibility p | n
+      does not suffice for existence of H(p, n) when p is an odd prime (including H(3, 15)).
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "On the non-existence of generalized Hadamard matrices"
@@ -56,12 +61,15 @@ sources:
     id: "doi:10.1016/s0378-3758(99)00147-0"
     type: "paper"
     location: "https://doi.org/10.1016/s0378-3758(99)00147-0"
-    relationship: "formalizes"
+    relationship: "adapts"
     note: >-
-      Journal of Statistical Planning and Inference 84 (2000), 337-342. Proves nonexistence of
-      H(3, 15) via determinant norms in the Eisenstein integer ring Z[omega]: any H(3, 15) has
-      det(M) = a + b*omega with a^2 - a*b + b^2 = 15^15 = 3^15 * 5^15, impossible since the
-      5-adic valuation of a^2 - a*b + b^2 is always even.
+      Journal of Statistical Planning and Inference 84 (2000), 337-342. Establishes
+      nonexistence of H(3, 15) via determinant norms in the Eisenstein integer ring Z[omega].
+      The compared Challenge declaration ButsonHadamardMatrix.not_forall_odd_prime_mul_exists
+      states only the universal-existence disproof (that not all pairs (p, m * p) with odd
+      prime p and m >= 1 admit an H(p, m * p)); internally, the Lean proof adapts Winterhof's
+      Eisenstein-norm argument at (p, m) = (3, 5) to supply a witness refuting universal
+      existence.
     license: "unknown"
     author_endorsement: "not-contacted"
 
@@ -137,8 +145,10 @@ alignment:
       status: "proved"
       note: >-
         Exact type signature and declaration name of
-        ButsonHadamardMatrix.not_forall_odd_prime_mul_exists; proved using only
-        [propext, Classical.choice, Quot.sound].
+        ButsonHadamardMatrix.not_forall_odd_prime_mul_exists (the universal-existence disproof
+        for odd primes p and multiples m * p; proved internally using the witness (p, m) = (3, 5),
+        though the compared Challenge statement asserts only the universal-existence disproof)
+        using only [propext, Classical.choice, Quot.sound].
 
 acknowledgements: >-
   Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and statement definitions
